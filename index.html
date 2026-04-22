@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hostel Portal</title>
+    <link rel="stylesheet" href="hostel.css">
+    <script>
+        const otherCheck = document.getElementById("otherCheck");
+        const otherText = document.getElementById("otherText");
+
+        otherCheck.addEventListener("change", function () {
+        if (this.checked) {
+            otherText.style.display = "block";
+        } else {
+            otherText.style.display = "none";
+            otherText.value = "";
+        }
+        });
+    </script>
+</head>
+<body>
+    <div class="maindiv">
+        <div class="div1"><marquee behavior="" direction=""><img src="nitlogo.png" alt="logo" style="width: 125px;"></marquee></div>
+        <div class="content" style="background-color: rgba(255, 255, 255, 0.55);">
+            <section>
+                <h1>Fanibhushan Bhawan</h1>
+                <h2>Boy's Hostel</h2>
+            </section>
+            <section style="color: brown;">
+                <p>Hostel Facilities-<br>
+                Common room having television and indoor games.<br>
+                Hot water in winters.<br>
+                Proper Hygiene of restrooms, kitchen and mess.<br>
+            </p>
+            </section>    
+            <ul>
+                <li>Mess</li>
+                <li>laundry</li>
+                <li>Geysers</li>
+            </ul>
+            <ol>
+                <li>Use of heavy electrical appliances are not allowed.</li>
+                <li>Fill rebate before going home.</li>
+                <li>Register inconvenience complaints in the register at the office.</li>
+            </ol>
+            <a href="" style="text-decoration: none;">Hostel admission & Enquiry</a>
+        </div>
+        <div style="display: flex; flex-direction: row; justify-content: center;">
+        <svg width="300" height="300" viewBox="0 0 300 300">
+        <defs>
+            <clipPath id="polyClip">
+            <polygon points="150,20 280,100 230,250 70,250 20,100" />
+            </clipPath>
+        </defs>
+
+        <!-- <image
+            href="/images/nitlogo.png"
+            width="300"
+            height="300"
+            clip-path="url(#polyClip)" /> -->
+
+        <polygon
+            points="150,20 280,100 230,250 70,250 20,100"
+            fill="none"
+            stroke="black"
+            stroke-width="3" />
+        </svg>
+        <iframe
+        src="https://www.google.com/maps?q=NIT+Kurukshetra&output=embed"
+        width="600"
+        height="450"
+        style="border:0;"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+        </iframe></div><br><br>
+        <section class="container" style="background-color: rgba(255, 255, 255, 0.55);">
+            <form id="feedbackForm" onsubmit="return clearForm()" method="get" action="p1.html" autocomplete="off">
+            <label>Student Name:</label>
+            <input type="text"
+                name="student_name"
+                pattern="[A-Za-z ]+"
+                title="Only letters allowed"
+                placeholder="Enter your name"
+                required>
+
+            <label>Student ID:</label>
+	        <input type="tel"
+				name="student_id"
+				pattern="[0-9]"
+				title="Enter Student ID"
+                placeholder="Enter your Student ID"
+				required>
+
+            <label>Email:</label>
+            <input type="email">
+            <label>Enter Your Year:</label>
+            <div class="radio-group">
+            <input type="radio" name="year" required> First
+            <input type="radio" name="year"> Second
+            <input type="radio" name="year"> Third
+            <input type="radio" name="year"> Fourth
+            </div>
+
+            <label>Enter Location:</label>
+            <div class="checkbox-group">
+            <input type="checkbox"> Chandigarh <br>
+            <input type="checkbox"> Shimla <br>
+            <input type="checkbox"> Amritsar <br>
+            <input type="checkbox"> Delhi <br>
+            <input type="checkbox" id="otherCheck"> Other <br>
+            <input type="text" id="otherText" placeholder="Enter other location" style="display: none;">
+            </div>
+
+            <label>Leave Start Date:</label>
+	        <input type="date" 
+                name="leave_start"
+                placeholder="Enter Leave Start Date"
+                min="2026-02-04"
+                max="2026-05-31"
+                required>
+
+            <label>Leave End Date:</label>
+	        <input type="date" 
+                name="leave_end"
+                placeholder="Enter Leave End Date"
+                min="2026-02-04"
+                max="2026-05-31"
+                required>
+
+            <label>Reason for Leave:</label>
+	        <textarea rows="4"></textarea>
+
+	        <button type="submit">Submit</button>
+            </section>
+
+            <section class="container" style="background-color: rgba(255, 255, 255, 0.55);">
+            <label>Username:</label>
+            <input type="text" id="signupUsername" required>
+
+            <label>Password:</label>
+            <input type="password" id="signupPassword" required>
+
+            <label>Confirm Password:</label>
+            <input type="password" id="signupConfirmPassword" required>
+
+            <button type="button" onclick="signup()">Sign Up</button>
+            </section>
+
+            <section style="background-color: rgba(255, 255, 255, 0.55);"><a href="login.html" target="_blank">Login Page</a></section>
+    </div>
+</body>
+<script>
+function signup() {
+    let username = document.getElementById("signupUsername").value;
+    let password = document.getElementById("signupPassword").value;
+    let confirmPassword = document.getElementById("signupConfirmPassword").value;
+
+    if (password !== confirmPassword) {
+        alert("Passwords do not match!");
+        return;
+    }
+
+    localStorage.setItem("username", username);
+    localStorage.setItem("password", password);
+
+    alert("Signup successful! You can now login.");
+    window.location.href = "login.html";
+}
+</script>
+</html>

@@ -1,0 +1,61 @@
+.maindiv {
+    display: flex;
+    flex-direction: column;
+    background-image: url("hostel.jpeg");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: fixed;
+}
+.maindiv::before{
+    filter: blur(9px);
+}
+/* body::before {
+    filter: blur(100%);
+} */
+/* body{ */
+    /* background-image: url("/images/hostel.jpeg");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: fixed; */
+    /* background-color: rgba(240, 248, 255, 0.5); */
+    /* opacity: 0.5; */
+/* } */
+h1 {
+    background-color: rgb(211, 252, 27);
+}
+.container{
+    background-image: url();
+    width:550px;
+    background:white;
+    margin:40px auto;
+    padding:25px;
+    border-radius:8px;
+    box-shadow:0px 0px 10px gray;
+}
+label{
+    font-weight:bold;
+}
+input,select,textarea{
+    width:100%;
+    padding:8px;
+    margin-top:5px;
+    margin-bottom:15px;
+}
+.radio-group input,
+.checkbox-group input{
+    width:auto;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    background:green;
+    color:white;
+    border:none;
+    font-size:16px;
+}
+button:hover{
+    background:darkgreen;
+}

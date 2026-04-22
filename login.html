@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+
+<body onload="generateCaptcha()">
+    <div class="box">
+        <h2>Login</h2>
+
+        <div class="inbox">
+        <input type="text" id="loginUsername" placeholder="Username">
+        <input type="password" id="loginPassword" placeholder="Password">
+
+
+            <p id="captchaText"></p>
+            <input type="number" id="captchaInput" placeholder="Enter captcha sum">
+        </div>
+
+        <button class="login" onclick="validateCaptcha()">Login</button>
+
+        <div class="row">
+            <a href="hostel.html">Sign Up</a>
+            <a href="">Forgot Password?</a>
+        </div>
+    </div>
+
+    <script>
+let num1, num2;
+
+function generateCaptcha() {
+    num1 = Math.floor(Math.random() * 9) + 1;
+    num2 = Math.floor(Math.random() * 9) + 1;
+    document.getElementById("captchaText").innerText =
+        "Captcha: " + num1 + " + " + num2 + " = ?";
+}
+
+function validateCaptcha() {
+    let userSum = document.getElementById("captchaInput").value;
+    let enteredUsername = document.getElementById("loginUsername").value;
+    let enteredPassword = document.getElementById("loginPassword").value;
+
+    let storedUsername = localStorage.getItem("username");
+    let storedPassword = localStorage.getItem("password");
+
+    if (userSum != (num1 + num2)) {
+        alert("Incorrect captcha!");
+        generateCaptcha();
+        return;
+    }
+
+    if (enteredUsername === storedUsername && enteredPassword === storedPassword) {
+        alert("Login successful!");
+    } else {
+        alert("Invalid username or password");
+    }
+}
+</script>
+</body>
+</html>
